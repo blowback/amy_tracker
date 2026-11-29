@@ -1,0 +1,48 @@
+rune-grid frame report (only visible rows drawn per frame)
+refresh_hz Some(59.951)   drawn-after-warmup 1794   unchanged 0   skipped 0   presented-discarded 0
+
+presented interval (wp_presentation scanout; empty on X11):
+  count  1793
+  mean   16.75 ms
+  p50    16.68 ms
+  p95    16.75 ms
+  p99    16.79 ms
+  max    33.41 ms
+  >16.7  502
+  >33    7
+  p99<=16.7ms  FAIL
+  missed-vsync (>1.5 x 16.68 ms)  7
+
+encoded interval (every Drawn frame):
+  count  1794
+  mean   16.74 ms
+  p50    16.70 ms
+  p95    17.55 ms
+  p99    19.24 ms
+  max    38.15 ms
+  >16.7  907
+  >33    8
+  p99<=16.7ms  FAIL
+  missed-vsync (>1.5 x 16.68 ms)  9
+
+update cost per frame (view+layout):
+  count  1794
+  mean   4.43 ms
+  p50    4.57 ms
+  p95    5.33 ms
+  p99    7.74 ms
+  max    18.15 ms
+  >16.7  8
+  >33    0
+  p99<=16.7ms  PASS
+
+encode cost per frame:
+  count  1794
+  mean   1.49 ms
+  p50    1.50 ms
+  p95    1.72 ms
+  p99    2.34 ms
+  max    4.90 ms
+  >16.7  0
+  >33    0
+  p99<=16.7ms  PASS

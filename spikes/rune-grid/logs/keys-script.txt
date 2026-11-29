@@ -1,0 +1,20 @@
+       0.0 START label=script pid=2214057
+     293.2 FOCUS root gained
+     330.5 PHYS down    Tab              mods=-        repeat=false
+     330.5 LOGI down    Tab              mods=-        repeat=false
+     330.9 PHYS up      Tab              mods=-        repeat=false
+     352.7 PHYS down    Tab              mods=S-       repeat=false
+     352.7 LOGI down    Tab              mods=S-       repeat=false
+     353.0 PHYS up      Tab              mods=S-       repeat=false
+     377.3 PHYS down    Tab              mods=-        repeat=false
+     377.3 LOGI down    Tab              mods=-        repeat=false
+     377.7 PHYS up      Tab              mods=-        repeat=false
+     400.8 PHYS down    ArrowLeft        mods=C-       repeat=false
+     400.8 LOGI down    Left             mods=C-       repeat=false
+     401.6 PHYS up      ArrowLeft        mods=C-       repeat=false
+     421.2 PHYS down    ArrowLeft        mods=S-C-     repeat=false
+     421.3 LOGI down    Left             mods=S-C-     repeat=false
+     422.8 PHYS up      ArrowLeft        mods=S-C-     repeat=false
+     441.6 PHYS down    KeyA             mods=-        repeat=false
+     441.7 LOGI down    Text("a")        mods=-        repeat=false
+     443.3 PHYS up      KeyA             mods=-        repeat=false

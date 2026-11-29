@@ -1,0 +1,29 @@
+[package]
+name = "rune-grid"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Throwaway spike: can Rune draw and drive a tracker pattern grid?"
+
+# Standalone: not part of any workspace, so the patches below apply here.
+[workspace]
+
+[dependencies]
+# Pinned to one Rune rev (branch dev, 2026-11-28). `tooling` keeps --snap in release builds.
+rune = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04", features = ["tooling"] }
+
+# Copied from Rune's workspace Cargo.toml at the same rev. Cargo does not inherit a
+# dependency's [patch] table, so an app that builds Rune repeats it.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "79a187d0e481d638f6a61864063f94492e02ff04" }
+
+[profile.release]
+codegen-units = 16
+incremental = true
