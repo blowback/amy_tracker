@@ -3,7 +3,7 @@ title: 'Spike: is Rune up to drawing and driving the pattern grid?'
 type: feature
 ticket: '1'
 created: '2026-11-29'
-status: built
+status: done
 baseline_revision: '45f4e6b7822ab37d865be749a406f58e25461084'
 route: full
 route_source: auto
