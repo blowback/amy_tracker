@@ -57,6 +57,10 @@ Risk is medium: a wrong "yes" means rewriting the view layer later. That cost st
 ## Notes
 
 - Decision: 2026-11-29, Ant: fallback order is Rune, then gpui, then egui. gpui is preferred over egui for its text rendering and keymap system; its risk is crate packaging outside Zed.
-- Open question: if gpui is tried, does it support a headless render to PNG? Check before relying on screenshot tests.
+- Open question: if gpui is tried, does it support a headless render to PNG? Answered 2026-11-29: not needed, since Rune is a go.
 - Decision: 2026-11-29, Ant: added the key-rollover check (criterion 5); Ant wants to try triads on the computer keyboard.
 - Assumption: the editor will mostly draw its own grid rather than use stock widgets, so text rendering and key handling matter more than Rune's widget set.
+- Decision: 2026-11-29, Ant: GO on Rune, signed off by Ant. Reasons: the grid holds the display's refresh rate with only occasional single missed frames; every key the editor needs arrives as a plain event on both keyboards; headless PNG rendering works.
+- Decision: 2026-11-29, Ant: criterion 1 is judged on missed vsyncs (0–7 per 30 s run, each a single doubled frame), not on p99 ≤ 16.7 ms, which one refresh on a 59.95 Hz display (16.68 ms) cannot meet.
+- Result: criteria 1–8 met. Frame timings, both keyboards' key logs, the triad table and grid.png are in spikes/rune-grid/ (RESULTS.md, logs/). Rune is pinned at rev 79a187d.
+- Result: on both keyboards, Tab and S-Tab reach the app without moving focus, C- and S-C- arrows are distinct, auto-repeat is flagged (first repeat at 600 ms, 25/s) and releases arrive, and all nine triads arrive in full with Down.
