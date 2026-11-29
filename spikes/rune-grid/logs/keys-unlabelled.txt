@@ -1,0 +1,9 @@
+       0.0 START label=unlabelled pid=2223914
+      32.2 FOCUS root gained
+      57.3 PHYS mods   -
+   12222.5 PHYS mods   -
+   12222.8 PHYS focus-lost
+   19814.5 PHYS mods   -
+   19814.6 PHYS mods   -
+   20532.5 PHYS mods   -
+   20532.8 PHYS focus-lost
