@@ -5,7 +5,7 @@ Rune: `github.com/anomalyco/rune` branch `dev`, rev `79a187d0e481d638f6a61864063
 built with Rust 1.99.1 (pinned in `rust-toolchain.toml`), feature `tooling` (keeps `--snap` in
 release builds).
 
-**Status: keyboard checks (criteria 2–5) pass on both keyboards. Waiting on Ant's call on criterion 1 and the decision.**
+**Status: GO on Rune. All criteria pass. Ant signed off on 2026-11-29.**
 
 ## What the app is
 
@@ -112,14 +112,14 @@ are still the agent's runs on Ant's desktop.
 
 | # | Criterion | Result | Evidence |
 |---|-----------|--------|----------|
-| 1 | Steady 60fps with the playhead moving | **Literal check FAILS (p99 16.78–16.81 ms vs 16.7 ms); Ant to decide.** Frame pacing locks to the 59.95 Hz refresh, with 0–7 missed vsyncs per 30 s run. See note below | `logs/frames.txt`, `logs/frames-all-rows.txt` (agent run 2) |
+| 1 | Steady 60fps with the playhead moving | **PASS, judged on missed vsyncs (Ant, 2026-11-29).** Frame pacing locks to the 59.95 Hz refresh, with 0–7 missed vsyncs per 30 s run, each a single doubled frame. The literal "p99 ≤ 16.7 ms" line was dropped because one refresh on this display already takes 16.68 ms. See note below | `logs/frames.txt`, `logs/frames-all-rows.txt` (agent run 2) |
 | 2 | `Tab`/`S-Tab` arrive as plain key events; focus does not move | **PASS** on both keyboards: 3 `Tab` and 3 `S-Tab` each reach `on_key`, with no `FAIL` or `FOCUS decoy` line | `logs/keys-laptop.txt`, `logs/keys-external.txt`; scripted run `logs/keys-script.txt` |
 | 3 | `C-Arrow` and `S-C-Arrow` are distinct | **PASS** on both keyboards: all four arrows arrive as `mods=C-` and as `mods=S-C-`, physical and logical | `logs/keys-laptop.txt`, `logs/keys-external.txt` |
 | 4 | Releases arrive, and repeats can be told apart | **PASS** on both keyboards: holding `a` gives one `repeat=false` press, a run of `repeat=true` presses, and one release | `logs/keys-laptop.txt`, `logs/keys-external.txt` |
 | 5 | Triads + Down, per keyboard | **PASS**: all 9 shapes arrive in full on both keyboards, with all three keys held when `Down` goes down | `logs/keys-laptop.txt`, `logs/keys-external.txt` |
 | 6 | Headless render to PNG | **PASS** | `grid.png` (3200x2000, 1600x1000 pt at 2x), rendered by `--snap grid.png --size 1600x1000 --scene mid` (playhead at row 100.4) with `WAYLAND_DISPLAY` and `DISPLAY` unset |
-| 7 | Go / no-go recorded | Pending Ant | Decision line below |
-| 8 | Ant accepts | Pending Ant | Sign-off below |
+| 7 | Go / no-go recorded | **GO** | Decision line below |
+| 8 | Ant accepts | **Signed off** | Sign-off below |
 
 ### Criterion 1 detail (agent runs, 30 s each, after 1 s warm-up)
 
@@ -239,6 +239,19 @@ note-on and trigger note-off only on the release. Rune gives both of those direc
 
 ## Decision
 
-Go / no-go: _pending Ant_.
+Go / no-go: **GO on Rune** (2026-11-29, Ant). Reasons:
+- The grid holds the display's refresh rate with only occasional single missed frames, and
+  typical frames use about a third of the budget.
+- On both keyboards, every key the editor needs arrives as a plain event: `Tab` and `S-Tab`
+  without moving focus, distinct `C-` and `S-C-` arrows, auto-repeat flagged, releases
+  delivered, and all nine triads in full.
+- Headless PNG rendering works for screenshot tests.
 
-Sign-off: _pending Ant_.
+Criterion 1 is judged on missed vsyncs, not the literal p99 line.
+
+Carry into the GUI work:
+- The grid element must keep keyboard focus, because physical keys go to the focused element.
+- Piano mode ignores `repeat=true` presses.
+- `rune::el::grid` is worth trying if per-row `rich()` text gets expensive.
+
+Sign-off: Ant, 2026-11-29.
