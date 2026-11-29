@@ -1,0 +1,24 @@
+# Build order. Both spikes are independent and can run in parallel.
+next_id = 3
+
+[[entry]]
+id = 1
+type = "spike"
+title = "Is Rune up to drawing and driving the pattern grid?"
+description = "Throwaway Rune app: a 16-track x 256-row coloured monospaced grid, scrolled by a fake playhead, with the key handling the editor needs."
+verify = "Ant runs the spike on his Linux machine; results for each check are recorded in the spike file, with a go / no-go on Rune."
+covers = []
+after = []
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "spike"
+title = "Does the editing grammar feel right in use?"
+description = "The real vi-engine crate (pure state machine, no UI, no sound) with a throwaway ratatui front end, implementing the agreed normal and insert mode grammar."
+verify = "Ant enters the first tune's drum and bass pattern in it and in Renoise, timed; the times and the commands that felt wrong are recorded."
+covers = []
+after = []
+hitl = true
+risk = "medium"
