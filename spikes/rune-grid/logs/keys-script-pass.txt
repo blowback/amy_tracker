@@ -1,0 +1,19 @@
+       0.0 START label=script-pass pid=2214227
+     300.1 FOCUS root gained
+     338.0 PHYS down    Tab              mods=-        repeat=false
+     338.0 LOGI down    Tab              mods=-        repeat=false
+     338.0 PHYS focus-lost
+     338.0 FOCUS root lost
+     338.0 FOCUS decoy gained
+     356.1 LOGI down    Tab              mods=S-       repeat=false
+     356.1 FOCUS decoy lost
+     356.1 FOCUS root gained
+     356.3 PHYS up      Tab              mods=S-       repeat=false
+     378.7 PHYS down    Tab              mods=-        repeat=false
+     378.7 LOGI down    Tab              mods=-        repeat=false
+     378.7 PHYS focus-lost
+     378.7 FOCUS root lost
+     378.7 FOCUS decoy gained
+     399.0 LOGI down    Left             mods=C-       repeat=false
+     417.1 LOGI down    Left             mods=S-C-     repeat=false
+     435.0 LOGI down    Text("a")        mods=-        repeat=false
